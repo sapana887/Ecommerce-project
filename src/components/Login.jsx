@@ -1,7 +1,9 @@
-function Login({ onLogin, onSignup, onGuest }) {
+import { useNavigate } from "react-router-dom";
+function Login() {
+  const navigate=useNavigate();
   const handleSubmit = (e) => {
     e.preventDefault();
-    onLogin();
+    navigate("/");
   };
 
   return (
@@ -105,7 +107,7 @@ function Login({ onLogin, onSignup, onGuest }) {
                 type="submit"
                 className="auth-submit-button"
               >
-                Sign In
+                Log In
               </button>
 
             </form>
@@ -116,7 +118,7 @@ function Login({ onLogin, onSignup, onGuest }) {
 
             <button
               className="guest-button"
-              onClick={onGuest}
+              onClick={()=>navigate("/")}
             >
               Continue as Guest
             </button>
@@ -125,7 +127,7 @@ function Login({ onLogin, onSignup, onGuest }) {
 
               Don't have an account?
 
-              <button onClick={onSignup}>
+              <button onClick={()=>navigate("/signup")}>
                 Create account
               </button>
 

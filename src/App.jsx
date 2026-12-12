@@ -3,9 +3,73 @@ import ProductCard from "./components/ProductCard";
 import Login from "./components/Login";
 import Signup from "./components/Signup";
 import ProductDetails from "./components/ProductDetails";
+import NotFound from "./components/NotFound";
+import { Routes, Route, useNavigate } from "react-router-dom";
+
+// Shared header and layout for Home and Cart
+function StoreLayout({
+  cartItemCount,
+  onHome,
+  onProducts,
+  onContact,
+  onCart,
+  navigate,
+  children,
+}) {
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>My Store</h1>
+
+        <nav>
+          <a href="/" onClick={(e) => {
+            e.preventDefault();
+            onHome();
+          }}>
+            Home
+          </a>
+
+          <a href="/#products" onClick={(e) => {
+            e.preventDefault();
+            onProducts();
+          }}>
+            Products
+          </a>
+
+          <a href="#" onClick={(e) => {
+            e.preventDefault();
+            onContact();
+          }}>
+            Contact
+          </a>
+
+          <a href="/login" onClick={(e) => {
+            e.preventDefault();
+            navigate("/login");
+          }}>
+            Login
+          </a>
+
+          <a href="/signup" onClick={(e) => {
+            e.preventDefault();
+            navigate("/signup");
+          }}>
+            Sign Up
+          </a>
+        </nav>
+
+        <button className="cart-button" onClick={onCart}>
+          🛒 Cart ({cartItemCount})
+        </button>
+      </header>
+
+      <main>{children}</main>
+    </div>
+  );
+}
 
 function App() {
-  const [page, setPage] = useState("login");
+  const navigate = useNavigate();
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -13,7 +77,7 @@ function App() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
 
-  // Day 17: Sorting
+  // Sorting
   const [sortBy, setSortBy] = useState("default");
 
   // Load cart from localStorage
@@ -21,9 +85,6 @@ function App() {
     const savedCart = localStorage.getItem("cart");
     return savedCart ? JSON.parse(savedCart) : [];
   });
-
-  // Selected product
-  const [selectedProduct, setSelectedProduct] = useState(null);
 
   // Fetch products
   useEffect(() => {
@@ -38,7 +99,6 @@ function App() {
         }
 
         const data = await response.json();
-
         setProducts(data.products);
       } catch {
         setError("Unable to load products.");
@@ -61,43 +121,40 @@ function App() {
     ...new Set(products.map((product) => product.category)),
   ];
 
-// Filter products
-const filteredProducts = products.filter((product) => {
-  const searchText = search.toLowerCase();
+  // Filter products
+  const filteredProducts = products.filter((product) => {
+    const searchText = search.toLowerCase();
 
-  const matchesSearch =
-    product.title.toLowerCase().includes(searchText) ||
-    product.category.toLowerCase().includes(searchText);
+    const matchesSearch =
+      product.title.toLowerCase().includes(searchText) ||
+      product.category.toLowerCase().includes(searchText);
 
-  const matchesCategory =
-    category === "all" ||
-    product.category === category;
+    const matchesCategory =
+      category === "all" || product.category === category;
 
-  return matchesSearch && matchesCategory;
-});
+    return matchesSearch && matchesCategory;
+  });
 
-  // Day 17: Sort products
-  const sortedProducts = [...filteredProducts].sort(
-    (a, b) => {
-      if (sortBy === "price-low") {
-        return a.price - b.price;
-      }
-
-      if (sortBy === "price-high") {
-        return b.price - a.price;
-      }
-
-      if (sortBy === "name-az") {
-        return a.title.localeCompare(b.title);
-      }
-
-      if (sortBy === "name-za") {
-        return b.title.localeCompare(a.title);
-      }
-
-      return 0;
+  // Sort products
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
+    if (sortBy === "price-low") {
+      return a.price - b.price;
     }
-  );
+
+    if (sortBy === "price-high") {
+      return b.price - a.price;
+    }
+
+    if (sortBy === "name-az") {
+      return a.title.localeCompare(b.title);
+    }
+
+    if (sortBy === "name-za") {
+      return b.title.localeCompare(a.title);
+    }
+
+    return 0;
+  });
 
   // Add product to cart
   const handleAddToCart = (product) => {
@@ -110,9 +167,9 @@ const filteredProducts = products.filter((product) => {
         return currentCart.map((item) =>
           item.id === product.id
             ? {
-                ...item,
-                quantity: item.quantity + 1,
-              }
+              ...item,
+              quantity: item.quantity + 1,
+            }
             : item
         );
       }
@@ -129,15 +186,13 @@ const filteredProducts = products.filter((product) => {
 
   // View product details
   const handleViewProduct = (product) => {
-    setSelectedProduct(product);
+    navigate(`/products/${product.id}`);
   };
 
   // Remove product completely
   const handleRemoveFromCart = (productId) => {
     setCart((currentCart) =>
-      currentCart.filter(
-        (product) => product.id !== productId
-      )
+      currentCart.filter((product) => product.id !== productId)
     );
   };
 
@@ -147,9 +202,9 @@ const filteredProducts = products.filter((product) => {
       currentCart.map((product) =>
         product.id === productId
           ? {
-              ...product,
-              quantity: product.quantity + 1,
-            }
+            ...product,
+            quantity: product.quantity + 1,
+          }
           : product
       )
     );
@@ -161,12 +216,9 @@ const filteredProducts = products.filter((product) => {
       currentCart.map((product) =>
         product.id === productId
           ? {
-              ...product,
-              quantity: Math.max(
-                1,
-                product.quantity - 1
-              ),
-            }
+            ...product,
+            quantity: Math.max(1, product.quantity - 1),
+          }
           : product
       )
     );
@@ -186,8 +238,7 @@ const filteredProducts = products.filter((product) => {
 
   // Calculate total number of items
   const cartItemCount = cart.reduce(
-    (total, product) =>
-      total + product.quantity,
+    (total, product) => total + product.quantity,
     0
   );
 
@@ -196,8 +247,8 @@ const filteredProducts = products.filter((product) => {
     cart.length === 0
       ? 0
       : cartTotal >= 100
-      ? 0
-      : 10;
+        ? 0
+        : 10;
 
   // Final total
   const finalTotal = cartTotal + shippingCost;
@@ -209,364 +260,336 @@ const filteredProducts = products.filter((product) => {
     }
 
     alert(
-      `Order placed successfully!\nTotal: $${finalTotal.toFixed(
-        2
-      )}`
+      `Order placed successfully!\nTotal: $${finalTotal.toFixed(2)}`
     );
 
     setCart([]);
-    setPage("home");
+    navigate("/");
   };
 
-  // Login page
-  if (page === "login") {
-    return (
-      <Login
-        onLogin={() => setPage("home")}
-        onSignup={() => setPage("signup")}
-        onGuest={() => setPage("home")}
-      />
-    );
-  }
+  // Navigation handlers
+  const handleHome = () => {
+    navigate("/");
+  };
 
-  // Signup page
-  if (page === "signup") {
-    return (
-      <Signup
-        onSignup={() => setPage("home")}
-        onLogin={() => setPage("login")}
-        onGuest={() => setPage("home")}
-      />
-    );
-  }
+  const handleProducts = () => {
+    navigate("/");
 
-  // Product Details
-  if (selectedProduct) {
-    return (
-      <ProductDetails
-        product={selectedProduct}
-        onAddToCart={handleAddToCart}
-        onBack={() => setSelectedProduct(null)}
-      />
-    );
-  }
+    setTimeout(() => {
+      document.getElementById("products")?.scrollIntoView({
+        behavior: "smooth",
+      });
+    }, 0);
+  };
+
+  const handleContact = () => {
+    alert("Contact: support@mystore.com");
+  };
+
+  const handleCart = () => {
+    navigate("/cart");
+  };
 
   return (
-    <div className="app">
-      {/* HEADER */}
-      <header className="header">
-        <h1>My Store</h1>
+    <Routes>
+      {/* Login route */}
+      <Route path="/login" element={<Login />} />
 
-        <nav>
-          <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault();
-              setPage("home");
-              setSelectedProduct(null);
-            }}
+      {/* Signup route */}
+      <Route path="/signup" element={<Signup />} />
+
+      {/* Home route */}
+      <Route
+        path="/"
+        element={
+          <StoreLayout
+            cartItemCount={cartItemCount}
+            onHome={handleHome}
+            onProducts={handleProducts}
+            onContact={handleContact}
+            onCart={handleCart}
+            navigate={navigate}
           >
-            Home
-          </a>
+            <>
+              <section className="hero">
+                <h2>Welcome to My Store</h2>
+                <p>Find the products you love.</p>
+              </section>
 
-          <a
-            href="#products"
-            onClick={(e) => {
-              e.preventDefault();
+              <section
+                className="products-section"
+                id="products"
+              >
+                <h2>Our Products</h2>
 
-              setPage("home");
-              setSelectedProduct(null);
+                {loading && (
+                  <p className="message">
+                    Loading products...
+                  </p>
+                )}
 
-              setTimeout(() => {
-                document
-                  .getElementById("products")
-                  ?.scrollIntoView({
-                    behavior: "smooth",
-                  });
-              }, 0);
-            }}
-          >
-            Products
-          </a>
+                {error && (
+                  <p className="message error">
+                    {error}
+                  </p>
+                )}
 
-          <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault();
-              alert("Contact: support@mystore.com");
-            }}
-          >
-            Contact
-          </a>
-        </nav>
-
-        <button
-          className="cart-button"
-          onClick={() => {
-            setSelectedProduct(null);
-            setPage("cart");
-          }}
-        >
-          🛒 Cart ({cartItemCount})
-        </button>
-      </header>
-
-      <main>
-        {page === "cart" ? (
-          <section className="cart-section">
-            <h2>Shopping Cart</h2>
-
-            {cart.length === 0 ? (
-              <div className="empty-cart">
-                <p>Your cart is empty.</p>
-
-                <button
-                  className="continue-shopping-button"
-                  onClick={() => setPage("home")}
-                >
-                  ← Continue Shopping
-                </button>
-              </div>
-            ) : (
-              <>
-                <div className="cart-items">
-                  {cart.map((product) => (
-                    <div
-                      key={product.id}
-                      className="cart-item"
-                    >
-                      <img
-                        src={product.thumbnail || product.images?.[0]}
-                        alt={product.title}
-                        className="cart-product-image"
-                      />
-
-                      <div className="cart-product-info">
-                        <h3>{product.title}</h3>
-
-                        <p>
-                          Price: $
-                          {product.price.toFixed(2)}
-                        </p>
-
-                        <div className="quantity-controls">
-                          <button
-                            onClick={() =>
-                              decreaseQuantity(product.id)
-                            }
-                          >
-                            −
-                          </button>
-
-                          <span>{product.quantity}</span>
-
-                          <button
-                            onClick={() =>
-                              increaseQuantity(product.id)
-                            }
-                          >
-                            +
-                          </button>
-                        </div>
-
-                        <p>
-                          Subtotal: $
-                          {(
-                            product.price *
-                            product.quantity
-                          ).toFixed(2)}
-                        </p>
-
-                        <button
-                          className="remove-cart-button"
-                          onClick={() =>
-                            handleRemoveFromCart(product.id)
-                          }
-                        >
-                          Remove
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="cart-summary">
-                  <h3>Order Summary</h3>
-
-                  <div className="summary-row">
-                    <span>Total Items:</span>
-                    <span>{cartItemCount}</span>
-                  </div>
-
-                  <div className="summary-row">
-                    <span>Subtotal:</span>
-                    <span>${cartTotal.toFixed(2)}</span>
-                  </div>
-
-                  <div className="summary-row">
-                    <span>Shipping:</span>
-                    <span>
-                      {shippingCost === 0
-                        ? "FREE"
-                        : `$${shippingCost.toFixed(2)}`}
-                    </span>
-                  </div>
-
-                  {cartTotal > 0 && cartTotal < 100 && (
-                    <p className="shipping-message">
-                      Add $
-                      {(100 - cartTotal).toFixed(2)}{" "}
-                      more for free shipping!
-                    </p>
-                  )}
-
-                  <div className="summary-total">
-                    <span>Total:</span>
-                    <span>${finalTotal.toFixed(2)}</span>
-                  </div>
-
-                  <div className="cart-actions">
-                    <button
-                      className="clear-cart-button"
-                      onClick={handleClearCart}
-                    >
-                      Clear Cart
-                    </button>
-
-                    <button
-                      className="checkout-button"
-                      onClick={handleCheckout}
-                    >
-                      Checkout
-                    </button>
-                  </div>
-                </div>
-
-                <button
-                  className="continue-shopping-button"
-                  onClick={() => setPage("home")}
-                >
-                  ← Continue Shopping
-                </button>
-              </>
-            )}
-          </section>
-        ) : (
-          <>
-            <section className="hero">
-              <h2>Welcome to My Store</h2>
-              <p>Find the products you love.</p>
-            </section>
-
-            <section
-              className="products-section"
-              id="products"
-            >
-              <h2>Our Products</h2>
-
-              {loading && (
-                <p className="message">
-                  Loading products...
-                </p>
-              )}
-
-              {error && (
-                <p className="message error">
-                  {error}
-                </p>
-              )}
-
-              {!loading && !error && (
-                <>
-                  <div className="search-container">
-                    <input
-                      type="text"
-                      placeholder="Search products..."
-                      value={search}
-                      onChange={(e) =>
-                        setSearch(e.target.value)
-                      }
-                    />
-                  </div>
-
-                  <div className="category-container">
-                    {categories.map((item) => (
-                      <button
-                        key={item}
-                        className={
-                          category === item
-                            ? "category-button active"
-                            : "category-button"
+                {!loading && !error && (
+                  <>
+                    <div className="search-container">
+                      <input
+                        type="text"
+                        placeholder="Search products..."
+                        value={search}
+                        onChange={(e) =>
+                          setSearch(e.target.value)
                         }
-                        onClick={() =>
-                          setCategory(item)
+                      />
+                    </div>
+
+                    <div className="category-container">
+                      {categories.map((item) => (
+                        <button
+                          key={item}
+                          className={
+                            category === item
+                              ? "category-button active"
+                              : "category-button"
+                          }
+                          onClick={() => setCategory(item)}
+                        >
+                          {item === "all" ? "All" : item}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="sort-container">
+                      <label htmlFor="sort">
+                        Sort By:
+                      </label>
+
+                      <select
+                        id="sort"
+                        value={sortBy}
+                        onChange={(e) =>
+                          setSortBy(e.target.value)
                         }
                       >
-                        {item === "all" ? "All" : item}
-                      </button>
+                        <option value="default">
+                          Default
+                        </option>
+
+                        <option value="price-low">
+                          Price: Low to High
+                        </option>
+
+                        <option value="price-high">
+                          Price: High to Low
+                        </option>
+
+                        <option value="name-az">
+                          Name: A to Z
+                        </option>
+
+                        <option value="name-za">
+                          Name: Z to A
+                        </option>
+                      </select>
+                    </div>
+
+                    {sortedProducts.length > 0 ? (
+                      <div className="product-grid">
+                        {sortedProducts.map((product) => (
+                          <ProductCard
+                            key={product.id}
+                            product={product}
+                            onAddToCart={handleAddToCart}
+                            onViewDetails={handleViewProduct}
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="message">
+                        No products found.
+                      </p>
+                    )}
+                  </>
+                )}
+              </section>
+            </>
+          </StoreLayout>
+        }
+      />
+
+      {/* Cart route */}
+      <Route
+        path="/cart"
+        element={
+          <StoreLayout
+            cartItemCount={cartItemCount}
+            onHome={handleHome}
+            onProducts={handleProducts}
+            onContact={handleContact}
+            onCart={handleCart}
+            navigate={navigate}
+          >
+            <section className="cart-section">
+              <h2>Shopping Cart</h2>
+
+              {cart.length === 0 ? (
+                <div className="empty-cart">
+                  <p>Your cart is empty.</p>
+
+                  <button
+                    className="continue-shopping-button"
+                    onClick={handleHome}
+                  >
+                    ← Continue Shopping
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="cart-items">
+                    {cart.map((product) => (
+                      <div
+                        key={product.id}
+                        className="cart-item"
+                      >
+                        <img
+                          src={
+                            product.thumbnail ||
+                            product.images?.[0]
+                          }
+                          alt={product.title}
+                          className="cart-product-image"
+                        />
+
+                        <div className="cart-product-info">
+                          <h3>{product.title}</h3>
+
+                          <p>
+                            Price: ${product.price.toFixed(2)}
+                          </p>
+
+                          <div className="quantity-controls">
+                            <button
+                              onClick={() =>
+                                decreaseQuantity(product.id)
+                              }
+                            >
+                              −
+                            </button>
+
+                            <span>{product.quantity}</span>
+
+                            <button
+                              onClick={() =>
+                                increaseQuantity(product.id)
+                              }
+                            >
+                              +
+                            </button>
+                          </div>
+
+                          <p>
+                            Subtotal: $
+                            {(
+                              product.price * product.quantity
+                            ).toFixed(2)}
+                          </p>
+
+                          <button
+                            className="remove-cart-button"
+                            onClick={() =>
+                              handleRemoveFromCart(product.id)
+                            }
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      </div>
                     ))}
                   </div>
 
-                  {/* Day 17: Sort Products */}
-                  <div className="sort-container">
-                    <label htmlFor="sort">
-                      Sort By:
-                    </label>
+                  <div className="cart-summary">
+                    <h3>Order Summary</h3>
 
-                    <select
-                      id="sort"
-                      value={sortBy}
-                      onChange={(e) =>
-                        setSortBy(e.target.value)
-                      }
-                    >
-                      <option value="default">
-                        Default
-                      </option>
+                    <div className="summary-row">
+                      <span>Total Items:</span>
+                      <span>{cartItemCount}</span>
+                    </div>
 
-                      <option value="price-low">
-                        Price: Low to High
-                      </option>
+                    <div className="summary-row">
+                      <span>Subtotal:</span>
+                      <span>${cartTotal.toFixed(2)}</span>
+                    </div>
 
-                      <option value="price-high">
-                        Price: High to Low
-                      </option>
+                    <div className="summary-row">
+                      <span>Shipping:</span>
+                      <span>
+                        {shippingCost === 0
+                          ? "FREE"
+                          : `$${shippingCost.toFixed(2)}`}
+                      </span>
+                    </div>
 
-                      <option value="name-az">
-                        Name: A to Z
-                      </option>
+                    {cartTotal > 0 && cartTotal < 100 && (
+                      <p className="shipping-message">
+                        Add ${(100 - cartTotal).toFixed(2)}{" "}
+                        more for free shipping!
+                      </p>
+                    )}
 
-                      <option value="name-za">
-                        Name: Z to A
-                      </option>
-                    </select>
+                    <div className="summary-total">
+                      <span>Total:</span>
+                      <span>${finalTotal.toFixed(2)}</span>
+                    </div>
+
+                    <div className="cart-actions">
+                      <button
+                        className="clear-cart-button"
+                        onClick={handleClearCart}
+                      >
+                        Clear Cart
+                      </button>
+
+                      <button
+                        className="checkout-button"
+                        onClick={handleCheckout}
+                      >
+                        Checkout
+                      </button>
+                    </div>
                   </div>
 
-                  {sortedProducts.length > 0 ? (
-                    <div className="product-grid">
-                      {sortedProducts.map((product) => (
-                        <ProductCard
-                          key={product.id}
-                          product={product}
-                          onAddToCart={handleAddToCart}
-                          onViewDetails={
-                            handleViewProduct
-                          }
-                        />
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="message">
-                      No products found.
-                    </p>
-                  )}
+                  <button
+                    className="continue-shopping-button"
+                    onClick={handleHome}
+                  >
+                    ← Continue Shopping
+                  </button>
                 </>
               )}
             </section>
-          </>
-        )}
-      </main>
-    </div>
+          </StoreLayout>
+        }
+      />
+
+      {/* Dynamic product details route */}
+      <Route
+        path="/products/:id"
+        element={
+          <ProductDetails
+            products={products}
+            loading={loading}
+            onAddToCart={handleAddToCart}
+          />
+        }
+      />
+
+      {/* Not Found route */}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
-
-function Signup({ onSignup, onLogin, onGuest }) {
+import { useNavigate } from "react-router-dom";
+function Signup() {
+  const navigate=useNavigate();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [passwordError, setPasswordError] = useState("");
@@ -14,7 +15,7 @@ function Signup({ onSignup, onLogin, onGuest }) {
     }
 
     setPasswordError("");
-    onSignup();
+    navigate("/");
   };
 
   return (
@@ -159,7 +160,7 @@ function Signup({ onSignup, onLogin, onGuest }) {
 
             <button
               className="guest-button"
-              onClick={onGuest}
+              onClick={()=>navigate("/")}
             >
               Continue as Guest
             </button>
@@ -168,8 +169,8 @@ function Signup({ onSignup, onLogin, onGuest }) {
 
               Already have an account?
 
-              <button onClick={onLogin}>
-                Sign in
+              <button onClick={()=>navigate("/login")}>
+                Log In
               </button>
 
             </p>

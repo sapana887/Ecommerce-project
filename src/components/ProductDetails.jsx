@@ -1,14 +1,26 @@
+import { useParams,useNavigate } from "react-router-dom";
 function ProductDetails({
-  product,
+  products,
+  loading,
   onAddToCart,
-  onBack,
 }) {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const product=products.find(
+    (item)=>item.id === Number(id)
+  );
+  if (loading) {
+  return <h2>Loading product...</h2>;
+}
+  if(!product){
+    return <h2>Product not found.</h2>;
+  }
   return (
     <section className="product-details">
 
       <button
         className="back-button"
-        onClick={onBack}
+        onClick={()=>navigate("/")}
       >
         ← Back to Products
       </button>
