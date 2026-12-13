@@ -1,72 +1,15 @@
 import { useEffect, useState } from "react";
 import ProductCard from "./components/ProductCard";
-import Login from "./components/Login";
-import Signup from "./components/Signup";
-import ProductDetails from "./components/ProductDetails";
-import NotFound from "./components/NotFound";
+import StoreLayout from "./components/StoreLayout";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import ProductDetails from "./pages/ProductDetails";
+import NotFound from "./pages/NotFound";
 import { Routes, Route, useNavigate } from "react-router-dom";
-
-// Shared header and layout for Home and Cart
-function StoreLayout({
-  cartItemCount,
-  onHome,
-  onProducts,
-  onContact,
-  onCart,
-  navigate,
-  children,
-}) {
-  return (
-    <div className="app">
-      <header className="header">
-        <h1>My Store</h1>
-
-        <nav>
-          <a href="/" onClick={(e) => {
-            e.preventDefault();
-            onHome();
-          }}>
-            Home
-          </a>
-
-          <a href="/#products" onClick={(e) => {
-            e.preventDefault();
-            onProducts();
-          }}>
-            Products
-          </a>
-
-          <a href="#" onClick={(e) => {
-            e.preventDefault();
-            onContact();
-          }}>
-            Contact
-          </a>
-
-          <a href="/login" onClick={(e) => {
-            e.preventDefault();
-            navigate("/login");
-          }}>
-            Login
-          </a>
-
-          <a href="/signup" onClick={(e) => {
-            e.preventDefault();
-            navigate("/signup");
-          }}>
-            Sign Up
-          </a>
-        </nav>
-
-        <button className="cart-button" onClick={onCart}>
-          🛒 Cart ({cartItemCount})
-        </button>
-      </header>
-
-      <main>{children}</main>
-    </div>
-  );
-}
+import { getProducts } from "./services/productServices";
+import formatPrice from "./utils/formatPrice";
+import calculateTotal from "./utils/calculateTotal";
+import calculateShipping from "./utils/calculateShipping";
 
 function App() {
   const navigate = useNavigate();
@@ -87,28 +30,19 @@ function App() {
   });
 
   // Fetch products
-  useEffect(() => {
-    async function getProducts() {
-      try {
-        const response = await fetch(
-          "https://dummyjson.com/products?limit=100"
-        );
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch products");
-        }
-
-        const data = await response.json();
-        setProducts(data.products);
-      } catch {
-        setError("Unable to load products.");
-      } finally {
-        setLoading(false);
-      }
+useEffect(()=>{
+  async function loadProducts(){
+    try{
+      const productsData=await getProducts();
+      setProducts(productsData);
+    }catch{
+      setError("Unable to load products.");
+    }finally{
+      setLoading(false);
     }
-
-    getProducts();
-  }, []);
+  }
+  loadProducts();
+},[]);
 
   // Save cart to localStorage
   useEffect(() => {
@@ -230,11 +164,7 @@ function App() {
   };
 
   // Calculate subtotal
-  const cartTotal = cart.reduce(
-    (total, product) =>
-      total + product.price * product.quantity,
-    0
-  );
+  const cartTotal = calculateTotal(cart);
 
   // Calculate total number of items
   const cartItemCount = cart.reduce(
@@ -243,12 +173,7 @@ function App() {
   );
 
   // Shipping cost
-  const shippingCost =
-    cart.length === 0
-      ? 0
-      : cartTotal >= 100
-        ? 0
-        : 10;
+  const shippingCost = calculateShipping(cartTotal, cart.length);
 
   // Final total
   const finalTotal = cartTotal + shippingCost;
@@ -260,7 +185,7 @@ function App() {
     }
 
     alert(
-      `Order placed successfully!\nTotal: $${finalTotal.toFixed(2)}`
+      `Order placed successfully!\nTotal: ${formatPrice(finalTotal)}`
     );
 
     setCart([]);
@@ -468,7 +393,7 @@ function App() {
                           <h3>{product.title}</h3>
 
                           <p>
-                            Price: ${product.price.toFixed(2)}
+                            Price: {formatPrice(product.price)}
                           </p>
 
                           <div className="quantity-controls">
@@ -492,10 +417,7 @@ function App() {
                           </div>
 
                           <p>
-                            Subtotal: $
-                            {(
-                              product.price * product.quantity
-                            ).toFixed(2)}
+                            Subtotal: {formatPrice(product.price*product.quantity)}
                           </p>
 
                           <button
@@ -521,7 +443,7 @@ function App() {
 
                     <div className="summary-row">
                       <span>Subtotal:</span>
-                      <span>${cartTotal.toFixed(2)}</span>
+                      <span>{formatPrice(cartTotal)}</span>
                     </div>
 
                     <div className="summary-row">
@@ -529,20 +451,19 @@ function App() {
                       <span>
                         {shippingCost === 0
                           ? "FREE"
-                          : `$${shippingCost.toFixed(2)}`}
+                          : formatPrice(shippingCost)}
                       </span>
                     </div>
 
                     {cartTotal > 0 && cartTotal < 100 && (
                       <p className="shipping-message">
-                        Add ${(100 - cartTotal).toFixed(2)}{" "}
-                        more for free shipping!
+                        Add {formatPrice(100 - cartTotal)} more for free shipping!
                       </p>
                     )}
 
                     <div className="summary-total">
                       <span>Total:</span>
-                      <span>${finalTotal.toFixed(2)}</span>
+                      <span>{formatPrice(finalTotal)}</span>
                     </div>
 
                     <div className="cart-actions">
