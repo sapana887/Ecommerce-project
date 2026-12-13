@@ -27,7 +27,6 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - Display product image, title, category, rating, price, and description
 - Add products to cart from the product details page
 - Back to Products navigation
-- Reusable `ProductDetails` component
 
 ### 🛒 Shopping Cart
 
@@ -90,21 +89,38 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - React Router `BrowserRouter`
 - React Router `Routes` and `Route`
 - React Router `useNavigate` and `useParams`
+- Vite environment variables
+- Modular project structure
 
 ## 📁 Project Structure
 
 ```text
 src/
+├── assets/
 ├── components/
 │   ├── ProductCard.jsx
+│   └── StoreLayout.jsx
+├── pages/
 │   ├── Login.jsx
 │   ├── Signup.jsx
 │   ├── ProductDetails.jsx
 │   └── NotFound.jsx
-│
+├── services/
+│   └── productServices.js
+├── utils/
+│   ├── calculateShipping.js
+│   ├── calculateTotal.js
+│   └── formatPrice.js
+├── App.css
 ├── App.jsx
 ├── index.css
 └── main.jsx
+
+.env
+.env.example
+.gitignore
+package.json
+vite.config.js
 ```
 
 ## ⚙️ Installation
@@ -127,6 +143,12 @@ Install dependencies:
 npm install
 ```
 
+Create a `.env` file in the project root and add:
+
+```env
+VITE_API_BASE_URL=https://dummyjson.com
+```
+
 Start the development server:
 
 ```bash
@@ -139,15 +161,21 @@ Open the local URL shown in your terminal.
 
 This project uses the **DummyJSON API** to retrieve product data.
 
-API endpoint:
+The API base URL is configured using a Vite environment variable:
+
+```env
+VITE_API_BASE_URL=https://dummyjson.com
+```
+
+Products endpoint:
 
 ```text
-https://dummyjson.com/products?limit=100
+/products?limit=100
 ```
 
 ## 🎯 Project Overview
 
-This project demonstrates how to build a React e-commerce application using an external API, React state management, reusable components, and client-side routing.
+This project demonstrates how to build a React e-commerce application using an external API, React state management, reusable components, modular project organization, and client-side routing.
 
 The application includes the following flow:
 
@@ -157,6 +185,8 @@ React
 React Router
    ↓
 Home / Login / Signup / Cart
+   ↓
+Product Services
    ↓
 Fetch API
    ↓
@@ -177,6 +207,8 @@ Add to Cart
 Quantity Management
    ↓
 Cart State
+   ↓
+Utility Functions
    ↓
 Cart Subtotal
    ↓
