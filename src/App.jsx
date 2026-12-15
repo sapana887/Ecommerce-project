@@ -5,11 +5,13 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import ProductDetails from "./pages/ProductDetails";
 import NotFound from "./pages/NotFound";
+import Wishlist from "./pages/Wishlist";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { getProducts } from "./services/productServices";
 import formatPrice from "./utils/formatPrice";
 import calculateTotal from "./utils/calculateTotal";
 import calculateShipping from "./utils/calculateShipping";
+import "./App.css";
 
 function App() {
   const navigate = useNavigate();
@@ -30,19 +32,19 @@ function App() {
   });
 
   // Fetch products
-useEffect(()=>{
-  async function loadProducts(){
-    try{
-      const productsData=await getProducts();
-      setProducts(productsData);
-    }catch{
-      setError("Unable to load products.");
-    }finally{
-      setLoading(false);
+  useEffect(() => {
+    async function loadProducts() {
+      try {
+        const productsData = await getProducts();
+        setProducts(productsData);
+      } catch {
+        setError("Unable to load products.");
+      } finally {
+        setLoading(false);
+      }
     }
-  }
-  loadProducts();
-},[]);
+    loadProducts();
+  }, []);
 
   // Save cart to localStorage
   useEffect(() => {
@@ -63,8 +65,7 @@ useEffect(()=>{
       product.title.toLowerCase().includes(searchText) ||
       product.category.toLowerCase().includes(searchText);
 
-    const matchesCategory =
-      category === "all" || product.category === category;
+    const matchesCategory = category === "all" || product.category === category;
 
     return matchesSearch && matchesCategory;
   });
@@ -94,17 +95,17 @@ useEffect(()=>{
   const handleAddToCart = (product) => {
     setCart((currentCart) => {
       const existingProduct = currentCart.find(
-        (item) => item.id === product.id
+        (item) => item.id === product.id,
       );
 
       if (existingProduct) {
         return currentCart.map((item) =>
           item.id === product.id
             ? {
-              ...item,
-              quantity: item.quantity + 1,
-            }
-            : item
+                ...item,
+                quantity: item.quantity + 1,
+              }
+            : item,
         );
       }
 
@@ -126,7 +127,7 @@ useEffect(()=>{
   // Remove product completely
   const handleRemoveFromCart = (productId) => {
     setCart((currentCart) =>
-      currentCart.filter((product) => product.id !== productId)
+      currentCart.filter((product) => product.id !== productId),
     );
   };
 
@@ -136,11 +137,11 @@ useEffect(()=>{
       currentCart.map((product) =>
         product.id === productId
           ? {
-            ...product,
-            quantity: product.quantity + 1,
-          }
-          : product
-      )
+              ...product,
+              quantity: product.quantity + 1,
+            }
+          : product,
+      ),
     );
   };
 
@@ -150,11 +151,11 @@ useEffect(()=>{
       currentCart.map((product) =>
         product.id === productId
           ? {
-            ...product,
-            quantity: Math.max(1, product.quantity - 1),
-          }
-          : product
-      )
+              ...product,
+              quantity: Math.max(1, product.quantity - 1),
+            }
+          : product,
+      ),
     );
   };
 
@@ -169,7 +170,7 @@ useEffect(()=>{
   // Calculate total number of items
   const cartItemCount = cart.reduce(
     (total, product) => total + product.quantity,
-    0
+    0,
   );
 
   // Shipping cost
@@ -184,9 +185,7 @@ useEffect(()=>{
       return;
     }
 
-    alert(
-      `Order placed successfully!\nTotal: ${formatPrice(finalTotal)}`
-    );
+    alert(`Order placed successfully!\nTotal: ${formatPrice(finalTotal)}`);
 
     setCart([]);
     navigate("/");
@@ -241,23 +240,12 @@ useEffect(()=>{
                 <p>Find the products you love.</p>
               </section>
 
-              <section
-                className="products-section"
-                id="products"
-              >
+              <section className="products-section" id="products">
                 <h2>Our Products</h2>
 
-                {loading && (
-                  <p className="message">
-                    Loading products...
-                  </p>
-                )}
+                {loading && <p className="message">Loading products...</p>}
 
-                {error && (
-                  <p className="message error">
-                    {error}
-                  </p>
-                )}
+                {error && <p className="message error">{error}</p>}
 
                 {!loading && !error && (
                   <>
@@ -266,9 +254,7 @@ useEffect(()=>{
                         type="text"
                         placeholder="Search products..."
                         value={search}
-                        onChange={(e) =>
-                          setSearch(e.target.value)
-                        }
+                        onChange={(e) => setSearch(e.target.value)}
                       />
                     </div>
 
@@ -289,36 +275,22 @@ useEffect(()=>{
                     </div>
 
                     <div className="sort-container">
-                      <label htmlFor="sort">
-                        Sort By:
-                      </label>
+                      <label htmlFor="sort">Sort By:</label>
 
                       <select
                         id="sort"
                         value={sortBy}
-                        onChange={(e) =>
-                          setSortBy(e.target.value)
-                        }
+                        onChange={(e) => setSortBy(e.target.value)}
                       >
-                        <option value="default">
-                          Default
-                        </option>
+                        <option value="default">Default</option>
 
-                        <option value="price-low">
-                          Price: Low to High
-                        </option>
+                        <option value="price-low">Price: Low to High</option>
 
-                        <option value="price-high">
-                          Price: High to Low
-                        </option>
+                        <option value="price-high">Price: High to Low</option>
 
-                        <option value="name-az">
-                          Name: A to Z
-                        </option>
+                        <option value="name-az">Name: A to Z</option>
 
-                        <option value="name-za">
-                          Name: Z to A
-                        </option>
+                        <option value="name-za">Name: Z to A</option>
                       </select>
                     </div>
 
@@ -334,9 +306,7 @@ useEffect(()=>{
                         ))}
                       </div>
                     ) : (
-                      <p className="message">
-                        No products found.
-                      </p>
+                      <p className="message">No products found.</p>
                     )}
                   </>
                 )}
@@ -376,15 +346,9 @@ useEffect(()=>{
                 <>
                   <div className="cart-items">
                     {cart.map((product) => (
-                      <div
-                        key={product.id}
-                        className="cart-item"
-                      >
+                      <div key={product.id} className="cart-item">
                         <img
-                          src={
-                            product.thumbnail ||
-                            product.images?.[0]
-                          }
+                          src={product.thumbnail || product.images?.[0]}
                           alt={product.title}
                           className="cart-product-image"
                         />
@@ -392,15 +356,11 @@ useEffect(()=>{
                         <div className="cart-product-info">
                           <h3>{product.title}</h3>
 
-                          <p>
-                            Price: {formatPrice(product.price)}
-                          </p>
+                          <p>Price: {formatPrice(product.price)}</p>
 
                           <div className="quantity-controls">
                             <button
-                              onClick={() =>
-                                decreaseQuantity(product.id)
-                              }
+                              onClick={() => decreaseQuantity(product.id)}
                             >
                               −
                             </button>
@@ -408,23 +368,20 @@ useEffect(()=>{
                             <span>{product.quantity}</span>
 
                             <button
-                              onClick={() =>
-                                increaseQuantity(product.id)
-                              }
+                              onClick={() => increaseQuantity(product.id)}
                             >
                               +
                             </button>
                           </div>
 
                           <p>
-                            Subtotal: {formatPrice(product.price*product.quantity)}
+                            Subtotal:{" "}
+                            {formatPrice(product.price * product.quantity)}
                           </p>
 
                           <button
                             className="remove-cart-button"
-                            onClick={() =>
-                              handleRemoveFromCart(product.id)
-                            }
+                            onClick={() => handleRemoveFromCart(product.id)}
                           >
                             Remove
                           </button>
@@ -457,7 +414,8 @@ useEffect(()=>{
 
                     {cartTotal > 0 && cartTotal < 100 && (
                       <p className="shipping-message">
-                        Add {formatPrice(100 - cartTotal)} more for free shipping!
+                        Add {formatPrice(100 - cartTotal)} more for free
+                        shipping!
                       </p>
                     )}
 
@@ -505,6 +463,22 @@ useEffect(()=>{
             loading={loading}
             onAddToCart={handleAddToCart}
           />
+        }
+      />
+
+      <Route
+        path="/wishlist"
+        element={
+          <StoreLayout
+            cartItemCount={cartItemCount}
+            onHome={handleHome}
+            onProducts={handleProducts}
+            onContact={handleContact}
+            onCart={handleCart}
+            navigate={navigate}
+          >
+            <Wishlist onAddToCart={handleAddToCart} />
+          </StoreLayout>
         }
       />
 

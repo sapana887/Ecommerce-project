@@ -1,4 +1,8 @@
+import { useContext } from "react";
+import { WishlistContext } from "../context/WishlistContext.js";
+
 function ProductCard({ product, onAddToCart, onViewDetails }) {
+  const { toggleWishlist, isInWishlist } = useContext(WishlistContext);
   return (
     <article className="product-card">
       <div className="product-image-container">
@@ -7,6 +11,13 @@ function ProductCard({ product, onAddToCart, onViewDetails }) {
           alt={product.title}
           className="product-image"
         />
+
+        <button
+          className="wishlist-button"
+          onClick={() => toggleWishlist(product)}
+        >
+          {isInWishlist(product.id) ? "❤️" : "🤍"}
+        </button>
       </div>
 
       <div className="product-info">
