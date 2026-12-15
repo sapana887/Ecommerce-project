@@ -47,6 +47,18 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - Save cart data using `localStorage`
 - Restore cart data after page refresh
 
+### ❤️ Wishlist
+
+- Add products to wishlist using the heart button
+- Toggle products in and out of wishlist
+- Display saved products on a dedicated Wishlist page
+- Display dynamic wishlist item count in navigation
+- Remove products from wishlist
+- Add wishlist products directly to cart
+- Save wishlist data using `localStorage`
+- Restore wishlist data after page refresh
+- Go Back navigation from Wishlist page
+
 ### 🔐 Login & Signup
 
 - Separate Login page (`/login`)
@@ -65,12 +77,13 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - Client-side routing using React Router
 - Home route (`/`)
 - Cart route (`/cart`)
+- Wishlist route (`/wishlist`)
 - Login route (`/login`)
 - Signup route (`/signup`)
 - Dynamic product details route (`/products/:id`)
 - Navigation using `useNavigate()`
 - Access dynamic route parameters using `useParams()`
-- Shared store layout for Home and Cart pages
+- Shared store layout for Home, Cart, and Wishlist pages
 - 404 Not Found page for invalid routes
 - Browser back navigation
 
@@ -86,6 +99,8 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - localStorage
 - React `useState`
 - React `useEffect`
+- React Context API
+- React `createContext()` and `useContext()`
 - React Router `BrowserRouter`
 - React Router `Routes` and `Route`
 - React Router `useNavigate` and `useParams`
@@ -100,10 +115,14 @@ src/
 ├── components/
 │   ├── ProductCard.jsx
 │   └── StoreLayout.jsx
+├── context/
+│   ├── WishlistContext.js
+│   └── WishlistProvider.jsx
 ├── pages/
 │   ├── Login.jsx
 │   ├── Signup.jsx
 │   ├── ProductDetails.jsx
+│   ├── Wishlist.jsx
 │   └── NotFound.jsx
 ├── services/
 │   └── productServices.js
@@ -175,7 +194,7 @@ Products endpoint:
 
 ## 🎯 Project Overview
 
-This project demonstrates how to build a React e-commerce application using an external API, React state management, reusable components, modular project organization, and client-side routing.
+This project demonstrates how to build a React e-commerce application using an external API, React state management, Context API, reusable components, modular project organization, and client-side routing.
 
 The application includes the following flow:
 
@@ -184,7 +203,7 @@ React
    ↓
 React Router
    ↓
-Home / Login / Signup / Cart
+Home / Login / Signup / Cart / Wishlist
    ↓
 Product Services
    ↓
@@ -219,8 +238,18 @@ Final Total
 Checkout
    ↓
 localStorage
+
+Product Listing
    ↓
-Cart Restored After Refresh
+Wishlist
+   ↓
+React Context API
+   ↓
+Wishlist State
+   ↓
+localStorage
+   ↓
+Add to Cart
 ```
 
 ## 📌 Future Improvements
@@ -241,3 +270,4 @@ Possible features for future versions:
   - Manage product inventory
   - Manage product categories
   - Manage product information
+- Responsive improvements for all pages
