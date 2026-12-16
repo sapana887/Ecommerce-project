@@ -30,7 +30,7 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 
 ### 🛒 Shopping Cart
 
-- Add products to shopping cart
+- Add products to shopping cart (logged-in users only)
 - Display dynamic cart item count
 - Increase product quantity
 - Decrease product quantity
@@ -46,10 +46,11 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - Checkout functionality
 - Save cart data using `localStorage`
 - Restore cart data after page refresh
+- Restrict cart access for guest users
 
 ### ❤️ Wishlist
 
-- Add products to wishlist using the heart button
+- Add products to wishlist using the heart button (logged-in users only)
 - Toggle products in and out of wishlist
 - Display saved products on a dedicated Wishlist page
 - Display dynamic wishlist item count in navigation
@@ -58,19 +59,45 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - Save wishlist data using `localStorage`
 - Restore wishlist data after page refresh
 - Go Back navigation from Wishlist page
+- Disable wishlist button for guest users
+- Restrict Wishlist page access for guest users
 
 ### 🔐 Login & Signup
 
 - Separate Login page (`/login`)
 - Separate Signup page (`/signup`)
 - Login and signup navigation
-- Continue as Guest
 - Required form fields
 - Password minimum 8-character validation
 - Confirm password validation
-- Login/signup navigation to the store
+- Store registered users in `localStorage`
+- Validate login credentials
+- Display inline login validation errors
+- Redirect to Home after successful login
+- Redirect to Login after successful signup
+- Maintain login state in the store layout
 
-> **Note:** Login and signup are currently UI-based. Real user authentication and account creation will be added later with a backend.
+> **Note:** Authentication is currently a frontend demonstration using `localStorage`. It is not secure production authentication. Backend authentication and password hashing will be implemented later.
+
+### 👤 User Profile
+
+- Profile icon in the navigation bar
+- Profile dropdown menu
+- My Profile page (`/profile`)
+- Display logged-in user's name and email
+- Logout functionality
+- Redirect to Home after logout
+- Automatically show Login instead of the profile icon after logout
+
+### 🚫 Guest Access Restrictions
+
+- Guests can browse products
+- Guests can view product details
+- Guests cannot add products to cart
+- Guests cannot add products to wishlist
+- Guests cannot access Cart or Wishlist pages
+- Redirect guests to Login when accessing restricted navigation links
+- Disable Add to Cart and Wishlist buttons for guests
 
 ### 🧭 Navigation & Routing
 
@@ -80,6 +107,7 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - Wishlist route (`/wishlist`)
 - Login route (`/login`)
 - Signup route (`/signup`)
+- Profile route (`/profile`)
 - Dynamic product details route (`/products/:id`)
 - Navigation using `useNavigate()`
 - Access dynamic route parameters using `useParams()`
@@ -123,6 +151,7 @@ src/
 │   ├── Signup.jsx
 │   ├── ProductDetails.jsx
 │   ├── Wishlist.jsx
+│   ├── Profile.jsx
 │   └── NotFound.jsx
 ├── services/
 │   └── productServices.js
@@ -203,7 +232,7 @@ React
    ↓
 React Router
    ↓
-Home / Login / Signup / Cart / Wishlist
+Home / Login / Signup / Profile / Cart / Wishlist
    ↓
 Product Services
    ↓
@@ -221,43 +250,24 @@ Product Sorting
    ↓
 Product Details
    ↓
-Add to Cart
+Login Authentication (localStorage demo)
    ↓
-Quantity Management
+Cart & Wishlist Access
    ↓
-Cart State
+Cart State / Wishlist Context API
    ↓
-Utility Functions
+localStorage
    ↓
-Cart Subtotal
-   ↓
-Shipping Calculation
-   ↓
-Final Total
+Cart Calculations
    ↓
 Checkout
-   ↓
-localStorage
-
-Product Listing
-   ↓
-Wishlist
-   ↓
-React Context API
-   ↓
-Wishlist State
-   ↓
-localStorage
-   ↓
-Add to Cart
 ```
 
 ## 📌 Future Improvements
 
-Possible features for future versions:
-
 - Real user authentication
-- User profile
+- Secure backend authentication and password hashing
+- User profile editing
 - Order history
 - Real checkout/payment integration
 - Backend API
