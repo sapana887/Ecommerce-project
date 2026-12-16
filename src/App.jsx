@@ -6,6 +6,7 @@ import Signup from "./pages/Signup";
 import ProductDetails from "./pages/ProductDetails";
 import NotFound from "./pages/NotFound";
 import Wishlist from "./pages/Wishlist";
+import Profile from "./pages/Profile";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { getProducts } from "./services/productServices";
 import formatPrice from "./utils/formatPrice";
@@ -478,6 +479,22 @@ function App() {
             navigate={navigate}
           >
             <Wishlist onAddToCart={handleAddToCart} />
+          </StoreLayout>
+        }
+      />
+
+      <Route
+        path="/profile"
+        element={
+          <StoreLayout
+            cartItemCount={cartItemCount}
+            onHome={handleHome}
+            onProducts={handleProducts}
+            onContact={handleContact}
+            onCart={handleCart}
+            navigate={navigate}
+          >
+            <Profile />
           </StoreLayout>
         }
       />

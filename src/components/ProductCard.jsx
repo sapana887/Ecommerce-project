@@ -3,6 +3,7 @@ import { WishlistContext } from "../context/WishlistContext.js";
 
 function ProductCard({ product, onAddToCart, onViewDetails }) {
   const { toggleWishlist, isInWishlist } = useContext(WishlistContext);
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
   return (
     <article className="product-card">
       <div className="product-image-container">
@@ -14,6 +15,7 @@ function ProductCard({ product, onAddToCart, onViewDetails }) {
 
         <button
           className="wishlist-button"
+          disabled={!loggedInUser}
           onClick={() => toggleWishlist(product)}
         >
           {isInWishlist(product.id) ? "❤️" : "🤍"}
@@ -33,6 +35,7 @@ function ProductCard({ product, onAddToCart, onViewDetails }) {
 
         <button
           className="add-cart-button"
+          disabled={!loggedInUser}
           onClick={() => onAddToCart(product)}
         >
           Add to Cart
