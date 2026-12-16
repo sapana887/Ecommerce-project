@@ -66,16 +66,6 @@ function StoreLayout({
           >
             Login
           </a>
-
-          <a
-            href="/signup"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate("/signup");
-            }}
-          >
-            Sign Up
-          </a>
         </nav>
 
         <button className="cart-button" onClick={onCart}>
