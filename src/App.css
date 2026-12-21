@@ -286,3 +286,8 @@
 .wishlist-page > button:hover {
   background-color: #444;
 }
+.add-cart-button:disabled,
+.wishlist-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
