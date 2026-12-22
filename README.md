@@ -89,6 +89,12 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - Redirect to Home after logout
 - Automatically show Login instead of the profile icon after logout
 
+### 📋 My Orders
+
+- Open the My Orders page from the profile dropdown
+- Display an empty state when there are no orders
+- Order history is not yet connected to checkout
+
 ### 🚫 Guest Access Restrictions
 
 - Guests can browse products
@@ -108,6 +114,7 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - Login route (`/login`)
 - Signup route (`/signup`)
 - Profile route (`/profile`)
+- My Orders route (`/orders`)
 - Dynamic product details route (`/products/:id`)
 - Navigation using `useNavigate()`
 - Access dynamic route parameters using `useParams()`
@@ -152,6 +159,7 @@ src/
 │   ├── ProductDetails.jsx
 │   ├── Wishlist.jsx
 │   ├── Profile.jsx
+│   ├── Orders.jsx
 │   └── NotFound.jsx
 ├── services/
 │   └── productServices.js
@@ -176,7 +184,7 @@ vite.config.js
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sapana887/Ecommerce-project.git
 ```
 
 Go into the project folder:
@@ -232,7 +240,7 @@ React
    ↓
 React Router
    ↓
-Home / Login / Signup / Profile / Cart / Wishlist
+Home / Login / Signup / Profile / Orders / Cart / Wishlist
    ↓
 Product Services
    ↓
@@ -268,7 +276,8 @@ Checkout
 - Real user authentication
 - Secure backend authentication and password hashing
 - User profile editing
-- Order history
+- Connect checkout to order history
+- Display completed orders on the My Orders page
 - Real checkout/payment integration
 - Backend API
 - Database integration
