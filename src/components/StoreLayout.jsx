@@ -49,20 +49,20 @@ function StoreLayout({
           </a>
 
           <a
-  href="/wishlist"
-  onClick={(e) => {
-    e.preventDefault();
+            href="/wishlist"
+            onClick={(e) => {
+              e.preventDefault();
 
-    if (!loggedInUser) {
-      navigate("/login");
-      return;
-    }
+              if (!loggedInUser) {
+                navigate("/login");
+                return;
+              }
 
-    navigate("/wishlist");
-  }}
->
-  Wishlist ({wishlist.length})
-</a>
+              navigate("/wishlist");
+            }}
+          >
+            Wishlist ({wishlist.length})
+          </a>
 
           <a
             href="#"
@@ -89,7 +89,10 @@ function StoreLayout({
                   <button onClick={() => navigate("/profile")}>
                     My Profile
                   </button>
-                  <button>My Orders</button>
+                  <button onClick={()=>{
+                    setIsProfileOpen(false);
+                    navigate("/orders")
+                  }}>My Orders</button>
                   <button>Settings</button>
                   <button onClick={handleLogout}>Logout</button>
                 </div>
@@ -108,18 +111,18 @@ function StoreLayout({
           )}
 
           <button
-  className="cart-button"
-  onClick={() => {
-    if (!loggedInUser) {
-      navigate("/login");
-      return;
-    }
+            className="cart-button"
+            onClick={() => {
+              if (!loggedInUser) {
+                navigate("/login");
+                return;
+              }
 
-    onCart();
-  }}
->
-  🛒 Cart ({cartItemCount})
-</button>
+              onCart();
+            }}
+          >
+            🛒 Cart ({cartItemCount})
+          </button>
         </div>
       </header>
 
