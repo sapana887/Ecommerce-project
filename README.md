@@ -89,11 +89,31 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - Redirect to Home after logout
 - Automatically show Login instead of the profile icon after logout
 
+### 💳 Checkout
+
+- Dedicated checkout page (`/checkout`)
+- Collect customer name, phone number, and delivery address
+- Select Cash on Delivery or Online Payment
+- Display order summary
+- Calculate subtotal, shipping, and final total
+- Generate a unique order ID
+- Save order details using `localStorage`
+- Clear cart after successful order placement
+- Redirect to My Orders after placing an order
+
+> **Note:** Checkout and payment are currently frontend demonstrations. No real payment gateway or backend order processing is connected.
+
 ### 📋 My Orders
 
-- Open the My Orders page from the profile dropdown
+- Dedicated My Orders page (`/orders`)
 - Display an empty state when there are no orders
-- Order history is not yet connected to checkout
+- Save orders separately for each logged-in user
+- Display order ID and order date
+- Display ordered products and quantities
+- Display payment method and total amount
+- Display order status
+- Show the newest orders first
+- Automatically update order history after checkout
 
 ### 🚫 Guest Access Restrictions
 
@@ -114,6 +134,7 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - Login route (`/login`)
 - Signup route (`/signup`)
 - Profile route (`/profile`)
+- Checkout route (`/checkout`)
 - My Orders route (`/orders`)
 - Dynamic product details route (`/products/:id`)
 - Navigation using `useNavigate()`
@@ -159,6 +180,7 @@ src/
 │   ├── ProductDetails.jsx
 │   ├── Wishlist.jsx
 │   ├── Profile.jsx
+│   ├── Checkout.jsx
 │   ├── Orders.jsx
 │   └── NotFound.jsx
 ├── services/
@@ -190,7 +212,7 @@ git clone https://github.com/sapana887/Ecommerce-project.git
 Go into the project folder:
 
 ```bash
-cd react-ecommerce-app
+cd Ecommerce-project
 ```
 
 Install dependencies:
@@ -240,7 +262,7 @@ React
    ↓
 React Router
    ↓
-Home / Login / Signup / Profile / Orders / Cart / Wishlist
+Home / Login / Signup / Profile
    ↓
 Product Services
    ↓
@@ -250,17 +272,13 @@ DummyJSON API
    ↓
 Product Data
    ↓
-React Components
-   ↓
-Search & Category Filtering
-   ↓
-Product Sorting
+Search / Filter / Sort
    ↓
 Product Details
    ↓
 Login Authentication (localStorage demo)
    ↓
-Cart & Wishlist Access
+Cart & Wishlist
    ↓
 Cart State / Wishlist Context API
    ↓
@@ -269,6 +287,10 @@ localStorage
 Cart Calculations
    ↓
 Checkout
+   ↓
+Order Creation
+   ↓
+My Orders
 ```
 
 ## 📌 Future Improvements
@@ -276,9 +298,7 @@ Checkout
 - Real user authentication
 - Secure backend authentication and password hashing
 - User profile editing
-- Connect checkout to order history
-- Display completed orders on the My Orders page
-- Real checkout/payment integration
+- Real checkout and payment gateway integration
 - Backend API
 - Database integration
 - Admin dashboard
