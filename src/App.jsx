@@ -8,6 +8,8 @@ import NotFound from "./pages/NotFound";
 import Wishlist from "./pages/Wishlist";
 import Profile from "./pages/Profile";
 import Orders from "./pages/Orders";
+import Checkout from "./pages/Checkout";
+
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { getProducts } from "./services/productServices";
 import formatPrice from "./utils/formatPrice";
@@ -182,15 +184,20 @@ function App() {
   const finalTotal = cartTotal + shippingCost;
 
   // Checkout
+
   const handleCheckout = () => {
     if (cart.length === 0) {
       return;
     }
 
-    alert(`Order placed successfully!\nTotal: ${formatPrice(finalTotal)}`);
+    const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
-    setCart([]);
-    navigate("/");
+    if (!loggedInUser) {
+      navigate("/login");
+      return;
+    }
+
+    navigate("/checkout");
   };
 
   // Navigation handlers
@@ -518,6 +525,11 @@ function App() {
 
       {/* Not Found route */}
       <Route path="*" element={<NotFound />} />
+
+      {/*Checkout */}
+      <Route path="/checkout" element={<Checkout cart={cart}
+      setCart={setCart}
+      navigate={navigate} />} />
     </Routes>
   );
 }
