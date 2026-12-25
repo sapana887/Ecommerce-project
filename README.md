@@ -108,7 +108,8 @@ A responsive e-commerce product store built with **React.js**, **React Router**,
 - Dedicated My Orders page (`/orders`)
 - Display an empty state when there are no orders
 - Save orders separately for each logged-in user
-- Display order ID and order date
+- Display order ID and order date, and time
+- Display total number of items in each order
 - Display ordered products and quantities
 - Display payment method and total amount
 - Display order status
