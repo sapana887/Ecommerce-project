@@ -18,7 +18,7 @@ function Orders() {
 
   return (
     <div className="orders-page">
-      <h2>My Orders</h2>
+      <h2>My Orders ({orders.length})</h2>
 
       {orders.length === 0 ? (
         <p>No orders yet.</p>
